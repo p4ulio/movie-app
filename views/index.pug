@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h1 Movies
+
+  if !movies || movies.length === 0
+    p No movies found.
+  else
+    ul.movie-list
+      each movie in movies
+        li.movie-item
+          a(href=`/movies/${movie._id}`) #{movie.name}
+          span  (#{movie.year})
+          if movie.rating !== undefined && movie.rating !== null
+            span  - Rating: #{movie.rating}/10
+          div Genres: #{movie.genres.join(', ')}
+          div By: #{movie.createdBy ? movie.createdBy.username : 'Unknown'}

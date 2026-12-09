@@ -1,0 +1,31 @@
+extends ../layout
+
+block content
+  h1 Edit Movie
+
+  if errors && errors.length > 0
+    ul.errors
+      each err in errors
+        li #{err.msg}
+
+  form(action=`/movies/${movieId}/edit` method="POST")
+    label(for="name") Name
+    input#name(type="text" name="name" value=formData.name || '' required)
+
+    label(for="description") Description
+    textarea#description(name="description" rows="4" required) #{formData.description || ''}
+
+    label(for="year") Year
+    input#year(type="number" name="year" value=formData.year || '' required)
+
+    fieldset
+      legend Genres
+      each g in genres
+        label.chk
+          input(type="checkbox" name="genres" value=g checked=(formData.genres && formData.genres.includes(g)))
+          |  #{g}
+
+    label(for="rating") Rating (0-10, optional)
+    input#rating(type="number" step="0.1" min="0" max="10" name="rating" value=formData.rating !== undefined ? formData.rating : '')
+
+    button(type="submit") Update Movie

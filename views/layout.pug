@@ -1,0 +1,111 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title #{title || 'Movie App'}
+    style.
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f4f4;
+        color: #222;
+      }
+
+      .nav {
+        background: #222;
+        padding: 12px 20px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .nav a,
+      .nav .user {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .main {
+        max-width: 800px;
+        margin: 24px auto;
+        background: #fff;
+        padding: 20px;
+      }
+
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="number"],
+      textarea {
+        width: 100%;
+        max-width: 400px;
+        padding: 6px;
+        margin-top: 4px;
+      }
+
+      fieldset {
+        margin-top: 12px;
+        max-width: 400px;
+      }
+
+      .chk {
+        display: inline-block;
+        margin-right: 12px;
+        margin-top: 4px;
+      }
+
+      button {
+        margin-top: 14px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+
+      .errors {
+        color: #a00;
+      }
+
+      .msg-success {
+        color: #166534;
+      }
+
+      .msg-error {
+        color: #991b1b;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 12px;
+      }
+
+      .footer {
+        text-align: center;
+        color: #666;
+        margin-top: 30px;
+        font-size: 14px;
+      }
+  body
+    nav.nav
+      a(href="/movies") Movies
+      if currentUser
+        a(href="/movies/add") Add Movie
+        span.user #{currentUser.username}
+        a(href="/logout") Logout
+      else
+        a(href="/login") Login
+        a(href="/register") Register
+
+    main.main
+      if flash
+        p(class=`msg msg-${flash.type}`) #{flash.message}
+      block content
+
+    footer.footer
+      p CPAN 212 Movie Management App
